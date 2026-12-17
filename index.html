@@ -1,0 +1,89 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Beauty Planner</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#a67c3d">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f4;--card:#fff;--ink:#3b2630;--mut:#80656f;--rose:#f1dcd9;--gold:#a67c3d;--on:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root{--bg:#211a1d;--card:#2d2328;--ink:#f6eae7;--mut:#bfa6ae;--rose:#4a343b;--gold:#d6ae6c;--on:#211a1d;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Karla,sans-serif}
+main{max-width:640px;margin:auto;padding:16px 16px 90px}h1,h2{font-family:Marcellus,serif;font-weight:400;margin:14px 0 8px}
+.c{background:var(--card);border:1px solid var(--rose);border-radius:14px;padding:12px;margin:8px 0}
+small{color:var(--mut)}a{color:var(--gold)}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rose);border-radius:10px;padding:9px}
+input,select,textarea{width:100%;margin:4px 0}.p{background:var(--gold);color:var(--on);border:0;font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--rose);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0}nav .on{background:var(--rose)}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.g button{padding:7px 0}.g .h{background:var(--rose)}
+.bar{height:8px;background:var(--gold);border-radius:4px}
+</style></head><body><main id="m"></main><nav id="n"></nav>
+<script>
+const CAT={"Rostro y mirada":"Limpieza facial,Perfilado de cejas,Laminado de cejas,Microblading,Lifting de pestañas,Extensiones de pestañas,Maquillaje profesional,Hidratación facial,Peeling químico,Radiofrecuencia facial,Vitaminas faciales,Ácido hialurónico","Manos, cuerpo y depilación":"Manicura tradicional,Manicura permanente,Uñas acrílicas,Soft gel,Diseño de uñas,Pedicura,Podología,Depilación con cera,Depilación con hilo,Depilación láser,Bronceado con aerógrafo,Solárium,Drenaje linfático,Maderoterapia,Radiofrecuencia corporal,Exfoliación corporal","Peluquería y cabello":"Corte de cabello,Tintura completa,Reflejos,Balayage,Baño de color,Alisado de keratina,Botox capilar,Hidratación capilar,Head spa,Brushing,Ondas,Peinado y recogido","Relajación y bienestar":"Masaje descontracturante,Masaje de relajación,Piedras calientes,Aromaterapia,Sauna,Jacuzzi,Baño turco,Piscina temperada,Circuito de spa"};
+const COM=["Providencia","Las Condes","Ñuñoa","Lo Barnechea","Santiago Centro","La Florida","Vitacura"];
+const F="https://www.fresha.com/lp/en/",U={f:F+"tt/facial-extractions/in/cl-santiago",l:F+"tt/lash-lifts/in/cl-santiago",p:F+"tt/lash-lifts/in/cl-providencia",e:F+"bt/eyebrows-and-lashes/in/cl-providencia",b:F+"tt/brow-lamination/in/cl-providencia",s:F+"bt/eyebrows-and-lashes/in/cl-santiago",n:F+"bt/nail-salons/in/cl-santiago",d:"https://www.doctoralia.cl/tratamientos-servicios/limpieza-facial-profunda/providencia",g:"https://www.fresha.com/a/nails-for-nails-providencia-general-del-canto-105-ulizsfn9"};
+const PR=`0|Epiclash & Glow|Santiago Centro|Santiago 1320, dpto 1801|24990|f
+0|Studio Andreina (promo 2x1)|Las Condes|Av. Las Condes 10373|25000|f
+0|Woman Secret Studio|Providencia|Nueva Providencia 1363, of. 402|30000|f
+0|Cristina Muñoz Beauty & Care|Santiago Centro|Serrano 73|35000|f
+0|Monarka Spa|Providencia|Eliodoro Yáñez 1200, of. 504|30000|f
+0|DermiSanté Centro Médico|Providencia|Los Leones 220, of. 607|115000|d
+4|KineMilagros (sin tinte)|Santiago Centro|Vicuña Mackenna 563|13500|l
+4|Dchamas Caracol (keratina)|Ñuñoa|Pedro de Valdivia 3462, local 10B|17000|s
+4|Quinta Rosa Spa|Providencia|Av. Providencia 1998, local 25|18000|l
+4|Zulnails Artist (con tinte)|Santiago Centro|Lord Cochrane 184|22990|l
+4|YM Nails Studio|Santiago Centro|Diagonal Paraguay 481, of. 62|25000|l
+4|Dexi Studio|Providencia|Luis Thayer Ojeda 73|25000|p
+4|Grownails (con tinte)|Providencia|Condell 847|25000|e
+4|Ely Gaby Beauty Studio (con tinte)|Providencia|Av. Providencia 1998, of. 309|28000|p
+4|Urania Providencia|Providencia|Padre Mariano 82, of. 1101|29980|p
+4|Nails for Nails (tinte y botox)|Providencia|General del Canto 105|24000|g
+2|KineMilagros|Santiago Centro|Vicuña Mackenna 563|9900|l
+2|Dchamas Caracol|Ñuñoa|Pedro de Valdivia 3462, local 10B|17000|s
+2|LA OFI|Providencia|Monseñor Félix Cabrera 23|18000|b
+2|Urania Providencia|Providencia|Padre Mariano 82, of. 1101|24900|p
+2|YM Nails Studio|Santiago Centro|Diagonal Paraguay 481, of. 62|25000|l
+1|Traficmakeup (con hilo)|Providencia|Nueva Providencia 1881, of. 1611|10000|e
+15|Tnails|Santiago Centro|Copiapó 1239|28000|n
+17|LA OFI (permanente)|Providencia|Monseñor Félix Cabrera 23|25000|b`.split("\n").map(x=>x.split("|"));
+const IDX={0:"Limpieza facial",1:"Perfilado de cejas",2:"Laminado de cejas",4:"Lifting de pestañas",15:"Soft gel",17:"Pedicura"};
+let D={a:[],budget:0},tab="Inicio",sv="Limpieza facial",co="",mon=new Date(),day="",ed=null,msg="";
+try{D=JSON.parse(localStorage.bp)||D}catch(e){}
+const save=()=>{try{localStorage.bp=JSON.stringify(D)}catch(e){msg="Este navegador no permite guardar. Copia un respaldo."}};
+const $=n=>"$"+Number(n||0).toLocaleString("es-CL"),esc=s=>String(s??"").replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const iso=d=>d.toLocaleDateString("sv-SE",{timeZone:"America/Santiago"}),hoy=iso(new Date()),fd=s=>s.split("-").reverse().join("/");
+const opts=(l,v)=>l.map(x=>`<option ${x==v?"selected":""}>${x}</option>`).join("");
+const svc=v=>Object.entries(CAT).map(([k,s])=>`<optgroup label="${k}">${opts(s.split(","),v)}</optgroup>`).join("");
+const next=r=>{if(!+r.freq)return"";const d=new Date(r.date+"T12:00");d.setDate(d.getDate()+ +r.freq);return iso(d)};
+const gcal=r=>{const s=r.date.replace(/-/g,"")+"T"+(r.time||"10:00").replace(":","")+"00",e=new Date(r.date+"T"+(r.time||"10:00"));e.setMinutes(e.getMinutes()+ +(r.dur||60));const p=n=>String(n).padStart(2,"0");return"https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=America/Santiago&text="+encodeURIComponent(r.s)+"&location="+encodeURIComponent(r.place)+"&dates="+s+"/"+e.getFullYear()+p(e.getMonth()+1)+p(e.getDate())+"T"+p(e.getHours())+p(e.getMinutes())+"00"};
+const card=r=>`<div class="c"><b>${esc(r.s)}</b> ${$(r.price)}<br><small>${fd(r.date)} ${esc(r.time)} · ${esc(r.place)} · ${r.st=="Agendado"&&r.date<hoy?"⚠️ Vencida":r.st}${next(r)?" · próxima "+fd(next(r)):""}</small><br><button data-edit="${r.id}">Editar</button> <a href="${gcal(r)}" target="_blank" rel="noopener">Añadir a Google Calendar</a></div>`;
+const list=(l,t)=>l.length?l.map(card).join(""):`<p><small>${t}</small></p>`;
+const sorted=()=>[...D.a].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+const V={
+Inicio(){const done=D.a.filter(r=>r.st=="Realizado"),due=done.filter(r=>next(r)&&next(r)<=hoy&&!D.a.some(x=>x.s==r.s&&x.date>r.date&&x.st!="Cancelado"));
+return`<h1>Mi cuidado, organizado</h1><button class="p" data-new>Agendar o registrar</button><h2>Próximas citas</h2>${list(sorted().filter(r=>r.st=="Agendado"||r.st=="Pendiente"),"Aún no tienes citas. Agenda la primera.")}<h2>Toca repetir</h2>${list(due,"Nada atrasado.")}`},
+Agenda(){const y=mon.getFullYear(),m=mon.getMonth(),off=(new Date(y,m,1).getDay()+6)%7;let g="LMMJVSD".split("").map(x=>`<small>${x}</small>`).join("")+"<i></i>".repeat(off);
+for(let i=1;i<=new Date(y,m+1,0).getDate();i++){const k=`${y}-${String(m+1).padStart(2,"0")}-${String(i).padStart(2,"0")}`;g+=`<button data-day="${k}" class="${k==day?"p":D.a.some(r=>r.date==k)?"h":""}">${i}</button>`}
+return`<h2>${mon.toLocaleDateString("es-CL",{month:"long",year:"numeric"})}</h2><button data-mon="-1">Anterior</button> <button data-mon="1">Siguiente</button><div class="g c">${g}</div>${day?`<button class="p" data-new>Agendar el ${fd(day)}</button>`:""}<h2>${day?"Ese día":"Historial completo"}</h2>${list(sorted().reverse().filter(r=>!day||r.date==day),"Sin registros.")}`},
+Precios(){const l=PR.filter(p=>IDX[p[0]]==sv&&(!co||p[2]==co)).sort((a,b)=>a[4]-b[4]),q=c=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(sv+" en "+c+", Santiago, Chile");
+return`<h2>Precios en Santiago</h2><select id="sv">${svc(sv)}</select><select id="co"><option value="">Todas las comunas</option>${opts(COM,co)}</select>${l.map(p=>`<div class="c"><b>${p[1]}</b> ${$(p[4])}<br><small>${p[2]} · ${p[3]}</small><br><a href="${U[p[5]]}" target="_blank" rel="noopener">Ver fuente</a> · <button data-book="${PR.indexOf(p)}">Agendar aquí</button></div>`).join("")||"<p>No tengo un precio verificado para esta selección. Busca opciones en Google Maps.</p>"}<p><small>Precios publicados, consultados el 16/12/2026. La página fuente puede ser antigua: confirma antes de reservar.</small></p><h2>Buscar más en Google Maps</h2>${(co?[co]:COM).map(c=>`<div><a href="${q(c)}" target="_blank" rel="noopener">${sv} en ${c}</a></div>`).join("")}`},
+Gastos(){const done=D.a.filter(r=>r.st=="Realizado"),sum=l=>l.reduce((t,r)=>t+ +r.price,0),m=sum(done.filter(r=>r.date.startsWith(hoy.slice(0,7)))),by={},pl={};done.forEach(r=>{by[r.s]=(by[r.s]||0)+ +r.price;if(r.place)pl[r.place]=(pl[r.place]||0)+1});const max=Math.max(1,...Object.values(by));
+return`<h2>Gastos</h2><div class="c">Este mes: <b>${$(m)}</b><br>Este año: <b>${$(sum(done.filter(r=>r.date.startsWith(hoy.slice(0,4)))))}</b><br>Presupuesto mensual <input id="bud" type="number" value="${D.budget||""}">${D.budget?`<small>${m>D.budget?"Excedido en "+$(m-D.budget):"Disponible "+$(D.budget-m)}</small>`:""}</div>${Object.entries(by).map(([k,v])=>`<div>${esc(k)} ${$(v)}<div class="bar" style="width:${v/max*100}%"></div></div>`).join("")}<h2>Mis lugares</h2>${Object.entries(pl).map(([k,v])=>`<div class="c">${esc(k)} <small>${v} visita(s)</small></div>`).join("")||"<small>Aparecen al registrar servicios realizados.</small>"}<h2>Respaldo</h2><textarea id="bk" rows="3" placeholder="Pega aquí un respaldo para restaurar"></textarea><button data-exp>Generar respaldo</button> <button data-imp>Restaurar</button>`}};
+function form(r){ed=r;const i=(k,l,t="text")=>`<label>${l}<input name="${k}" type="${t}" value="${esc(r[k])}" ${k=="date"?"required":""}></label>`;
+m.innerHTML=`<h2>${r.id?"Editar":"Nueva"} actividad</h2><form id="f"><label>Tratamiento<select name="s">${svc(r.s)}</select></label>${i("date","Fecha","date")}${i("time","Hora de inicio","time")}${i("dur","Duración (minutos)","number")}${i("place","Lugar y dirección")}${i("pro","Profesional")}${i("price","Precio (CLP)","number")}${i("pay","Método de pago")}<label>Repetir<select name="freq">${[[0,"No repetir"],[15,"Cada 15 días"],[21,"Cada 3 semanas"],[30,"Cada mes"],[60,"Cada 2 meses"],[90,"Cada 3 meses"],[180,"Cada 6 meses"],[365,"Cada año"]].map(([v,t])=>`<option value="${v}" ${v==r.freq?"selected":""}>${t}</option>`).join("")}</select></label><label>Estado<select name="st">${opts(["Agendado","Pendiente","Realizado","Cancelado"],r.st)}</select></label>${i("note","Observaciones")}<p id="err" role="alert"></p><button class="p">Guardar</button> <button type="button" data-cancel>Volver</button> ${r.id?'<button type="button" data-del>Eliminar</button>':""}</form>`;scrollTo(0,0)}
+const blank=o=>({s:sv,date:day||hoy,time:"10:00",dur:60,place:"",price:"",freq:30,st:"Agendado",...o});
+function draw(){m.innerHTML=(msg?`<div class="c">${msg}</div>`:"")+V[tab]();n.innerHTML=Object.keys(V).map(t=>`<button data-tab="${t}" class="${t==tab?"on":""}">${t}</button>`).join("");msg=""}
+document.onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.tab){tab=d.tab;day=""}else if("new"in d)return form(blank());else if(d.edit)return form(D.a.find(r=>r.id==d.edit));
+else if(d.book){const p=PR[d.book];return form(blank({s:IDX[p[0]],place:p[1]+", "+p[3],price:p[4]}))}
+else if(d.day)day=day==d.day?"":d.day;else if(d.mon){mon=new Date(mon.getFullYear(),mon.getMonth()+ +d.mon,1);day=""}
+else if("del"in d){if(!d.ok){d.ok=1;b.textContent="Confirmar eliminación";return}D.a=D.a.filter(r=>r.id!=ed.id);save()}
+else if("exp"in d){bk.value=JSON.stringify(D);bk.select();return}
+else if("imp"in d){try{const x=JSON.parse(bk.value);if(!Array.isArray(x.a))throw 0;x.a.forEach(r=>{r.id=+r.id;r.date=String(r.date).replace(/[^\d-]/g,"")});D=x;save();msg="Respaldo restaurado."}catch(_){msg="El texto no es un respaldo válido."}}
+else if(!("cancel"in d))return;draw()};
+document.onsubmit=e=>{e.preventDefault();const r={...Object.fromEntries(new FormData(e.target)),id:ed.id||Date.now()};
+const span=x=>{const[h,mi]=(x.time||"0:0").split(":");return[h*60+ +mi,h*60+ +mi+ +(x.dur||60)]},[a,z]=span(r);
+const c=r.st=="Agendado"&&D.a.find(x=>x.id!=r.id&&x.st=="Agendado"&&x.date==r.date&&span(x)[0]<z&&a<span(x)[1]);
+if(c){err.textContent=`Se cruza con ${c.s} a las ${c.time}. Cambia la hora.`;return}
+D.a=D.a.filter(x=>x.id!=r.id).concat(r);save();draw()};
+document.onchange=e=>{const t=e.target;if(t.id=="sv")sv=t.value;else if(t.id=="co")co=t.value;else if(t.id=="bud"){D.budget=+t.value;save()}else return;draw()};
+draw();
+</script></body></html>
